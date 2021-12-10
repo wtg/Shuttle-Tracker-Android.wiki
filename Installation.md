@@ -1,6 +1,6 @@
 # Setup
 ## Installation
-1. Download Android Studio [Here](https://developer.android.com/studio). This is where we write the code. spam click next on the setup page unless you would like to change the default settings. Once the setup wizard page opens, click next twice, then make sure the UI theme is darcula and click next a third time and click finish.
+1. Download Android Studio [Here](https://developer.android.com/studio). This is where we write the code. spam click next on the setup page unless you would like to change the default settings. Once the setup wizard page opens, click next twice, then make sure the UI theme is darcula and click next a third time and click finish. This may take a while to install completely.
 2. Set up WSL [Here](https://docs.microsoft.com/en-us/windows/wsl/install). This can be annoying to do, so good luck!
 3. install git.  
     a. first run this line in ubuntu.  
@@ -21,4 +21,5 @@ these commands will link your username and email to your computer, so github kno
 Run the command  
  ```git clone https://github.com/wtg/Shuttle-Tracker-Android.git```
 The code should be found in the folder titled Shuttle-Tracker-Android.  
-5. 
+5. Open android studio again, click open and navigate to the shuttle tracker project. You are now able to start working it I think
+6. TODO: add guide for compiling and setting up virtual android phone
