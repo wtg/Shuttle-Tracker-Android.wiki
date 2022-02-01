@@ -1,3 +1,9 @@
+Things to add:
+1) google maps API key: show how to generate one and where to store it: After installation section
+2) Add build tools corrupted issue fix: stack overflow link: add to installation
+3) Show what directory to open in android studio: add to installation
+4) Show what emulator is best to install/show how to install emulator: Pixel 5 API version S 31: add a separate section
+
 # Setup
 ## Installation
 1. Download Android Studio [Here](https://developer.android.com/studio). This is where we write the code. spam click next on the setup page unless you would like to change the default settings. Once the setup wizard page opens, click next twice, then make sure the UI theme is darcula and click next a third time and click finish. This may take a while to install completely.
