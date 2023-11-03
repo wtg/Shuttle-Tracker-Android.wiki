@@ -22,3 +22,8 @@ Note: This will involve using the Firebase console and the Android project.
 3. Add a Firebase configuration file
 > * Download and add Firebase Android configuration file (`google-services.json`) to app
 > * Move config file into module root directory of the app
+> * Ensure Google services Gradle plugin is added as a dependency (usally in `<project>/build.gradle.kts` or `<project>/build.gradle`)
+> * In the app-level Gradle file (will usually be in `<project>/<app-module>/build.gradle.kts` or `<project>/<app-module>/build.gradle`
+4. Add Firebase SKDs to app
+> * In the app-level Gradle file, add the appropriate Firebase project dependencies
+> * After adding the dependencies, sync Android project with Gradle files
