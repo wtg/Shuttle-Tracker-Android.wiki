@@ -11,7 +11,6 @@
 
 ***
 # Connecting to Firebase
-## Option 1 (recommended)
 Note: This will involve using the Firebase console and the Android project.
 1. Create a Firebase project
 2. Register app with Firebase
