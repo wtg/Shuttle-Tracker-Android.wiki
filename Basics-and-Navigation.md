@@ -32,19 +32,7 @@ You can modify these to change the base information of these objects such as dat
 
 ### /data
 
-This includes all the backend of the app, including databases, network, and user preferences.
-
-#### /data/database
-
-- [Room](https://developer.android.com/training/data-storage/room)
-
-This is the database for the app. It can be used to store large amounts of data for specific types.
-
-It uses a SQLite wrapper called [room](https://developer.android.com/training/data-storage/room). Room lets us write `DAO` (data access objects), letting us interact with our database.
-
-##### Updating the database
-
-If you modify the objects that are used in the database, ensure you update the `version` of the database in `ShuttleTrackerDatabase`
+This includes the app’s data layer, including network access, repositories, models, and user preferences.
 
 #### /data/network
 
@@ -52,11 +40,11 @@ If you modify the objects that are used in the database, ensure you update the `
 
 This houses the API and how we interact with it. It uses [retrofit](https://square.github.io/retrofit/) to do post, get, ect. calls. These calls are then wrapped in a [NetworkResponse](https://github.com/haroldadmin/NetworkResponseAdapter) to call the API without crashing if the user doesn't have interet, the server is down, or some other mistake. The first type of `NetworkReponse` is what the API would map to and `ErrorResponse` would be the response error.
 
-There is then the files ApiHelper and ApiHelperImpl. ApiHelper is an interface of the methods the repository in `ApiRepositoy` would recieve. The implementation of ApiHelperImpl is to convert the data to the correct format. Such as `getRunningBuses()` is calling the api ever 5 seconds and giving the original caller the value
+There is then the files ApiHelper and ApiHelperImpl. ApiHelper is an interface of the methods the repository in `ApiRepositoy` would recieve. The implementation of ApiHelperImpl is to convert the data to the correct format. Such as `getBuses()` is calling the api every 5 seconds and giving the original caller the value
 
 #### /data/models
 
-This is all the objects that are used across the entire application. These will often be made using Kotlin's `data class` as they automatically create a `hash`, `equals`, and `toString` which can be used in a variety of situations. You also won't have to create getters and setters like in Java.
+This folder contains shared data objects used across the app, such as `Bus`, `Route`, `Schedule`, `Announcement`, and analytics-related models. Most are Kotlin `data class`es and are shared between the network, repository, and UI layers.
 
 #### /data/repositories
 
@@ -112,10 +100,6 @@ To store the model, it uses a **private** `MutableStateFlow` and a public `State
 
 ### /util
 
-- [Broadcasts](https://developer.android.com/develop/background-work/background-tasks/broadcasts)
-
-This folder holds things such as `services`, `broadcast recievers`, and any functions that may be helpful throughout the project.
-
 #### /util/services
 
 Services run long term and do various tasks that do not require UI.
@@ -125,15 +109,6 @@ Services run long term and do various tasks that do not require UI.
 - [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/android/client)
 
 This sends firebase tokens for the user to the server using `onNewToken`. It is also where it retrieves notifications from firebase in which it calls`onMessageReceived`.
-
-#### Beacon & Location
-
-- [Foreground Services](https://developer.android.com/develop/background-work/services/foreground-services)
-
-The beacon and location services work together.
-The beacon service is used to detect the bluetooth beacons nearby. These bluetooth beacons are place onto the buses where they occasionally emit data. Then we turn on and off our bluetooth detection which is used for our autobording service in which the user doesn't have to press the board bus button to start tracking. When this service detects a beacon, it starts the location service.
-
-The location service tracks the user and sends information to the server for others to see. They will be tracked for 20 minutes until the service kills itself, just incase the user forget to untrack themself.
 
 #### Notifications
 
