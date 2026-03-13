@@ -41,45 +41,9 @@ The code will be downloaded into a folder named <b>Shuttle-Tracker-Android</b>.
 1. Open Android Studio
 2. Click Open and navigate to and select the Shuttle-Tracker-Android folder
 
-## 3. Android Project Setup
+## 3. Google Maps API Key Setup
 
-### 3.1 Create debug resource directories
-Inside the project, create the following directory structure:
-```ShuttleTrackerAndroid/app/src/debug/res/values```
-
-Create them manually in this order:
-- debug
-- res
-- values
-
-This directory allows you to use your own API keys without committing them to the repository.
-
-### 3.2 (Optional) Fix "Build Tools is corrupted" error
-If you complete steps 1 through 6 and you are receiving the build tools is corrupted issue, use this link to Stack Overflow to solve the problem and put yourself back on track because of an error on Google's part: [Here](https://stackoverflow.com/a/68430992).
-
-## 4. Google Maps API Key Setup
-
-### 4.1 Create the Google Maps API resource file
-Create a file named ```google_maps_api.xml``` in:
-```ShuttleTrackerAndroid/app/src/debug/res/values```
-
-Paste the following content into the file:
-```xml
-<resources>
-    <!--
-    TODO: Before you run your application, you need a Google Maps API key.
-
-    Alternatively, follow the directions here:
-    https://developers.google.com/maps/documentation/android/start#get-key
-
-    Once you have your key (it starts with "AIza"), replace the "google_maps_key"
-    string in this file.
-    -->
-    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">INSERT_KEY_HERE</string>
-</resources> 
-```
-
-### 4.2 Generate a Google Maps API key
+### 3.1 Generate a Google Maps API key
 Get your own custom google maps API key. Here's a guide that details how to get one for yourself: [Here](https://developers.google.com/maps/documentation/javascript/get-api-key).
 
 <details>
@@ -94,15 +58,20 @@ Get your own custom google maps API key. Here's a guide that details how to get 
     -keypass android
 </details>
 
-### 4.3 Insert your API key
-Paste your Google Maps API key into the ```INSERT_KEY_HERE``` section of ```google_maps_api.xml```.
+### 3.2 Insert your API key
 
-## 5. Running the Virtual Android Device
+Open the **local.properties** in your project level directory, and then add the following code.
+
+```MAPS_API_KEY=YOUR_API_KEY```
+
+## 4. Running the Virtual Android Device
 1. In Android Studio, open the **Device Manager**, click the **+** button, and select **Create Virtual Device**.
 2. Choose **Pixel 5**. When prompted to select a system image, choose **API level 31 (Android S)**.
 3. Select the Pixel 5 emulator as your run configuration.
 4. Click **Run**.
 
 After completing these steps, the virtual Android device should launch and Google Maps should load correctly.
+
+If you complete steps 1 through 4 and you are receiving the build tools is corrupted issue, use this link to Stack Overflow to solve the problem and put yourself back on track because of an error on Google's part: [Here](https://stackoverflow.com/a/68430992).
 
 Once that's all done, congrats. You are now ready to start development for the RCOS Shuttle Tracker Android app.
