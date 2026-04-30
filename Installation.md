@@ -71,7 +71,28 @@ Open the **local.properties** in your project level directory, and then add the 
 4. Click **Run**.
 
 After completing these steps, the virtual Android device should launch and Google Maps should load correctly.
+Once that's all done, congrats. You are now ready to start development for the RCOS Shuttle Tracker Android app.
 
+## 5. Troubleshooting (optional)
 If you complete steps 1 through 4 and you are receiving the build tools is corrupted issue, use this link to Stack Overflow to solve the problem and put yourself back on track because of an error on Google's part: [Here](https://stackoverflow.com/a/68430992).
 
-Once that's all done, congrats. You are now ready to start development for the RCOS Shuttle Tracker Android app.
+If you have an error that looks like this,
+
+<img width="494" height="131" alt="Screenshot 2026-04-29 165126" src="https://github.com/user-attachments/assets/cdfde006-f502-4464-91f5-130f3af651a4" />
+
+This project is not compatible with higher versions of java.
+Do not click project update recommended popup, it will fix the problem but then no longer be compatible with other branches/main project.
+
+If you have a higher version of JDK installed, manually set JAVA_HOME to be jdk-17(must be at least this).
+
+Can use the following commands to install and set JAVA_HOME to jdk-17(run these in the Ubuntu Terminal):
+```
+sudo apt update 
+sudo apt install -y openjdk-17-jdk t
+readlink -f $(which javac)
+```
+You will see something like this: /usr/lib/jvm/java-17-openjdk-amd64/bin/javac and java home should be: /usr/lib/jvm/java-17-openjdk-amd64
+```
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 
+export PATH=$JAVA_HOME/bin:$PATH
+```
